@@ -1,0 +1,25 @@
+# Local Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Reproduction and Vivado outputs
+/build/
+.Xil/
+xsim.dir/
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.ip_user_files/
+/vivado*.jou
+/vivado*.log
+/xvlog*.log
+/xelab*.log
+/xsim*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store

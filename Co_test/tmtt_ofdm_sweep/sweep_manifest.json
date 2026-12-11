@@ -1,0 +1,94 @@
+{
+  "sample_rate_hz": 737280000.0,
+  "fft": 1024,
+  "active_tones": 28,
+  "peak_target_w": 20.0,
+  "seeds": [
+    8101,
+    8102,
+    8103
+  ],
+  "input_levels_dbfs": [
+    -30.0,
+    -29.5,
+    -29.0,
+    -28.5,
+    -28.0,
+    -27.5,
+    -27.0,
+    -26.5,
+    -26.0,
+    -25.5,
+    -25.0,
+    -24.5,
+    -24.0,
+    -23.5,
+    -23.0,
+    -22.5,
+    -22.0,
+    -21.5,
+    -21.0,
+    -20.5,
+    -20.0,
+    -19.5,
+    -19.0,
+    -18.5,
+    -18.0,
+    -17.5,
+    -17.0,
+    -16.5,
+    -16.0,
+    -15.5,
+    -15.0,
+    -14.5,
+    -14.0,
+    -13.5,
+    -13.0,
+    -12.5,
+    -12.0,
+    -11.5,
+    -11.0,
+    -10.5,
+    -10.0,
+    -9.5,
+    -9.1
+  ],
+  "input_reference": "E[abs(x)^2], |x|=1 is full scale",
+  "methods": [
+    "balanced_direct",
+    "mixed_direct",
+    "balanced_r4",
+    "mixed_r4"
+  ],
+  "aggregation": "ratios of sample-summed powers across held-out records",
+  "source_files_sha256": {
+    "run_manifest.json": "c142977349816cd95923da333901f6e8a154f330b4ad94e77eac63f8dc4f628f",
+    "R4.npz": "2284a3eae562d903df003fd0f3a1a81f56e3c6f8a76105bcbc0854d657171792",
+    "balanced_R4.npz": "487a2fdc123059805e444e07b10d6680fa2f2d6f3a8f717993fdce699c7375a6",
+    "waveforms_8101.npz": "190bc7d43ee309fe40531847673b5a571359f257984cd7cdb8aefd21cebe4ace",
+    "waveforms_8102.npz": "e1df4419d4603d98d990062d2af47da74b459e18f03853badfa81ff8c987e071",
+    "waveforms_8103.npz": "fb980a4b2400d02bf22ed2b30e90c1b608f63c933381aad35a642f92273699ba"
+  },
+  "selected_laws": {
+    "balanced": {
+      "main_full": 1.0,
+      "aux_full": 1.0,
+      "aux_exponent": 1.0,
+      "angle_low_deg": 40.0,
+      "angle_high_deg": 40.0
+    },
+    "min_supply": {
+      "main_full": 0.85,
+      "aux_full": 1.0,
+      "aux_exponent": 1.6,
+      "angle_low_deg": 130.0,
+      "angle_high_deg": 60.0
+    }
+  },
+  "source_directory": "..\\results",
+  "samples_per_record": {
+    "8101": 4096,
+    "8102": 4096,
+    "8103": 4096
+  }
+}

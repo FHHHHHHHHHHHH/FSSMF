@@ -1,0 +1,264 @@
+{
+  "target_tx_w": 0.4,
+  "loss_db": 30.0,
+  "mu": 1.25,
+  "driver_efficiency": 0.4,
+  "rho": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "trials": 64,
+  "no_split_inband_awgn_snr_db": 24.0,
+  "seeds": [
+    8101,
+    8102,
+    8103
+  ],
+  "model": "AB-only shares main transistor/combiner of same cold OPA; inverse is a 1-D LUT",
+  "fractional": [
+    {
+      "path_loss_db": 25.0,
+      "solution": {
+        "seed": 7302,
+        "split": "validation",
+        "path_loss_db": 25.0,
+        "level_dbfs": -10.0,
+        "pout_w": 2.006935978014108,
+        "load_w": 0.0011542281262167005,
+        "supply_w": 4.265753574530034,
+        "nmse_db": -23.237986162915444,
+        "eligible": true,
+        "ratio_pct": 0.0270580122843562
+      },
+      "history": [
+        {
+          "lambda_in": 0.0,
+          "selected_dbfs": -10.0,
+          "residual_w": 0.0011542281262167005
+        },
+        {
+          "lambda_in": 0.000270580122843562,
+          "selected_dbfs": -10.0,
+          "residual_w": 0.0
+        }
+      ],
+      "n_feasible": 10,
+      "precalculated_max_harvest": {
+        "seed": 7302,
+        "split": "validation",
+        "path_loss_db": 25.0,
+        "level_dbfs": -10.0,
+        "pout_w": 2.006935978014108,
+        "load_w": 0.0011542281262167005,
+        "supply_w": 4.265753574530034,
+        "nmse_db": -23.237986162915444,
+        "eligible": true,
+        "ratio_pct": 0.0270580122843562
+      },
+      "heldout": [
+        {
+          "seed": 8101,
+          "split": "test",
+          "path_loss_db": 25.0,
+          "level_dbfs": -10.0,
+          "pout_w": 2.030481007602468,
+          "load_w": 0.0011333455722989604,
+          "supply_w": 4.276079813800623,
+          "nmse_db": -23.377727532964453,
+          "eligible": true,
+          "ratio_pct": 0.026504312867154635
+        },
+        {
+          "seed": 8102,
+          "split": "test",
+          "path_loss_db": 25.0,
+          "level_dbfs": -10.0,
+          "pout_w": 2.0070828329969155,
+          "load_w": 0.0010997345156670269,
+          "supply_w": 4.282517267057455,
+          "nmse_db": -23.761351386299125,
+          "eligible": true,
+          "ratio_pct": 0.02567962829073802
+        },
+        {
+          "seed": 8103,
+          "split": "test",
+          "path_loss_db": 25.0,
+          "level_dbfs": -10.0,
+          "pout_w": 1.9913721647616458,
+          "load_w": 0.0010664441877940517,
+          "supply_w": 4.256812030903325,
+          "nmse_db": -23.516412672842275,
+          "eligible": true,
+          "ratio_pct": 0.02505264926080715
+        }
+      ]
+    },
+    {
+      "path_loss_db": 30.0,
+      "solution": {
+        "seed": 7302,
+        "split": "validation",
+        "path_loss_db": 30.0,
+        "level_dbfs": -10.0,
+        "pout_w": 2.006935978014108,
+        "load_w": 0.0004594837065853752,
+        "supply_w": 4.265753574530034,
+        "nmse_db": -23.237986162915444,
+        "eligible": true,
+        "ratio_pct": 0.010771454528664313
+      },
+      "history": [
+        {
+          "lambda_in": 0.0,
+          "selected_dbfs": -10.0,
+          "residual_w": 0.0004594837065853752
+        },
+        {
+          "lambda_in": 0.00010771454528664313,
+          "selected_dbfs": -10.0,
+          "residual_w": 0.0
+        }
+      ],
+      "n_feasible": 10,
+      "precalculated_max_harvest": {
+        "seed": 7302,
+        "split": "validation",
+        "path_loss_db": 30.0,
+        "level_dbfs": -10.0,
+        "pout_w": 2.006935978014108,
+        "load_w": 0.0004594837065853752,
+        "supply_w": 4.265753574530034,
+        "nmse_db": -23.237986162915444,
+        "eligible": true,
+        "ratio_pct": 0.010771454528664313
+      },
+      "heldout": [
+        {
+          "seed": 8101,
+          "split": "test",
+          "path_loss_db": 30.0,
+          "level_dbfs": -10.0,
+          "pout_w": 2.030481007602468,
+          "load_w": 0.00046000310420097506,
+          "supply_w": 4.276079813800623,
+          "nmse_db": -23.377727532964453,
+          "eligible": true,
+          "ratio_pct": 0.010757589292799465
+        },
+        {
+          "seed": 8102,
+          "split": "test",
+          "path_loss_db": 30.0,
+          "level_dbfs": -10.0,
+          "pout_w": 2.0070828329969155,
+          "load_w": 0.00044980923921387214,
+          "supply_w": 4.282517267057455,
+          "nmse_db": -23.761351386299125,
+          "eligible": true,
+          "ratio_pct": 0.010503384135166348
+        },
+        {
+          "seed": 8103,
+          "split": "test",
+          "path_loss_db": 30.0,
+          "level_dbfs": -10.0,
+          "pout_w": 1.9913721647616458,
+          "load_w": 0.0004426599294384849,
+          "supply_w": 4.256812030903325,
+          "nmse_db": -23.516412672842275,
+          "eligible": true,
+          "ratio_pct": 0.010398860138171272
+        }
+      ]
+    },
+    {
+      "path_loss_db": 40.0,
+      "solution": {
+        "seed": 7302,
+        "split": "validation",
+        "path_loss_db": 40.0,
+        "level_dbfs": -10.0,
+        "pout_w": 2.006935978014108,
+        "load_w": 2.21518789367923e-05,
+        "supply_w": 4.265753574530034,
+        "nmse_db": -23.237986162915444,
+        "eligible": true,
+        "ratio_pct": 0.0005192957949811438
+      },
+      "history": [
+        {
+          "lambda_in": 0.0,
+          "selected_dbfs": -10.0,
+          "residual_w": 2.21518789367923e-05
+        },
+        {
+          "lambda_in": 5.192957949811438e-06,
+          "selected_dbfs": -10.0,
+          "residual_w": 0.0
+        }
+      ],
+      "n_feasible": 5,
+      "precalculated_max_harvest": {
+        "seed": 7302,
+        "split": "validation",
+        "path_loss_db": 40.0,
+        "level_dbfs": -10.0,
+        "pout_w": 2.006935978014108,
+        "load_w": 2.21518789367923e-05,
+        "supply_w": 4.265753574530034,
+        "nmse_db": -23.237986162915444,
+        "eligible": true,
+        "ratio_pct": 0.0005192957949811438
+      },
+      "heldout": [
+        {
+          "seed": 8101,
+          "split": "test",
+          "path_loss_db": 40.0,
+          "level_dbfs": -10.0,
+          "pout_w": 2.030481007602468,
+          "load_w": 2.3316637021311238e-05,
+          "supply_w": 4.276079813800623,
+          "nmse_db": -23.377727532964453,
+          "eligible": true,
+          "ratio_pct": 0.0005452806784863816
+        },
+        {
+          "seed": 8102,
+          "split": "test",
+          "path_loss_db": 40.0,
+          "level_dbfs": -10.0,
+          "pout_w": 2.0070828329969155,
+          "load_w": 2.359261463545183e-05,
+          "supply_w": 4.282517267057455,
+          "nmse_db": -23.761351386299125,
+          "eligible": true,
+          "ratio_pct": 0.000550905300883059
+        },
+        {
+          "seed": 8103,
+          "split": "test",
+          "path_loss_db": 40.0,
+          "level_dbfs": -10.0,
+          "pout_w": 1.9913721647616458,
+          "load_w": 2.3979438022541763e-05,
+          "supply_w": 4.256812030903325,
+          "nmse_db": -23.516412672842275,
+          "eligible": true,
+          "ratio_pct": 0.000563319165809
+        }
+      ]
+    }
+  ]
+}

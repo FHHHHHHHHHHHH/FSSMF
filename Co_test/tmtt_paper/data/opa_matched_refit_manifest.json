@@ -1,0 +1,111 @@
+{
+  "train_seeds": [
+    6211,
+    6212,
+    6213,
+    6214
+  ],
+  "validation_seeds": [
+    6311,
+    6312
+  ],
+  "requested_w": [
+    0.4,
+    0.8,
+    1.2,
+    1.6,
+    2.0,
+    2.4
+  ],
+  "accepted_w": [
+    0.4,
+    0.8,
+    1.2,
+    1.6,
+    2.0
+  ],
+  "rejected": [
+    {
+      "target_w": 2.4,
+      "reason": "No safe representable refit for opa_mixed_direct at 2.4 W"
+    }
+  ],
+  "selection": [
+    {
+      "target_w": 0.4,
+      "method": "opa_equal_r4",
+      "ridge": 1e-05,
+      "validation_error_energy": 1.138945626540609
+    },
+    {
+      "target_w": 0.4,
+      "method": "opa_mixed_r4",
+      "ridge": 0.001,
+      "validation_error_energy": 0.6220070819153026
+    },
+    {
+      "target_w": 0.8,
+      "method": "opa_equal_r4",
+      "ridge": 1e-05,
+      "validation_error_energy": 2.096389865828237
+    },
+    {
+      "target_w": 0.8,
+      "method": "opa_mixed_r4",
+      "ridge": 0.001,
+      "validation_error_energy": 7.755203722430974
+    },
+    {
+      "target_w": 1.2,
+      "method": "opa_equal_r4",
+      "ridge": 1e-09,
+      "validation_error_energy": 5.634574227560415
+    },
+    {
+      "target_w": 1.2,
+      "method": "opa_mixed_r4",
+      "ridge": 0.001,
+      "validation_error_energy": 11.338336150878977
+    },
+    {
+      "target_w": 1.6,
+      "method": "opa_equal_r4",
+      "ridge": 1e-09,
+      "validation_error_energy": 9.926593249421792
+    },
+    {
+      "target_w": 1.6,
+      "method": "opa_mixed_r4",
+      "ridge": 1e-05,
+      "validation_error_energy": 32.0686444999468
+    },
+    {
+      "target_w": 2.0,
+      "method": "opa_equal_r4",
+      "ridge": 1e-05,
+      "validation_error_energy": 17.35327557920775
+    },
+    {
+      "target_w": 2.0,
+      "method": "opa_mixed_r4",
+      "ridge": 0.001,
+      "validation_error_energy": 47.27916242492881
+    }
+  ],
+  "regularization_grid": [
+    1e-09,
+    1e-07,
+    1e-05,
+    0.001
+  ],
+  "component_limit": 7.75,
+  "training_validation_command_peak_cap": 0.98,
+  "source_files": {
+    "run_manifest.json": "c142977349816cd95923da333901f6e8a154f330b4ad94e77eac63f8dc4f628f",
+    "balanced_R4.npz": "487a2fdc123059805e444e07b10d6680fa2f2d6f3a8f717993fdce699c7375a6",
+    "R4.npz": "2284a3eae562d903df003fd0f3a1a81f56e3c6f8a76105bcbc0854d657171792",
+    "waveforms_8101.npz": "190bc7d43ee309fe40531847673b5a571359f257984cd7cdb8aefd21cebe4ace",
+    "waveforms_8102.npz": "e1df4419d4603d98d990062d2af47da74b459e18f03853badfa81ff8c987e071",
+    "waveforms_8103.npz": "fb980a4b2400d02bf22ed2b30e90c1b608f63c933381aad35a642f92273699ba"
+  }
+}

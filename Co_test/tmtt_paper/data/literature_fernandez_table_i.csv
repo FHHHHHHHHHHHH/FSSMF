@@ -1,0 +1,5 @@
+method,pa_efficiency_pct,eh_efficiency_pct,pa_times_eh_pct,tx_rf_dbm_for_product,rx_rf_dbm_for_eh,channel,source_doi,source_printed_page
+baseline_ofdm,19.9,43.4,8.6,30,0,AWGN,10.1109/TGCN.2024.3405627,1689
+predistorter,26.7,42.9,11.4,30,0,AWGN,10.1109/TGCN.2024.3405627,1689
+mu_law,23.3,45.9,10.7,30,0,AWGN,10.1109/TGCN.2024.3405627,1689
+predistorter_and_mu_law,31.8,45.5,14.5,30,0,AWGN,10.1109/TGCN.2024.3405627,1689

@@ -1,0 +1,4862 @@
+{
+  "completed": true,
+  "scope": "Full stage-by-stage integer software only. No new RTL, synthesis, or timing validation.",
+  "protocol": {
+    "sample_rate_hz": 737280000.0,
+    "bandwidth_hz": 20000000.0,
+    "samples": 2048,
+    "train_seed": 2026101311,
+    "validation_seed": 2026101312,
+    "test_seeds": [
+      2026101313,
+      2026101314,
+      2026101315
+    ],
+    "target_peak_power_w": 10.0,
+    "ridge_grid": [
+      1e-06,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "drive_contract": "variable complex envelope; common software radial cap 0.8 after raw core output",
+    "hardware_boundary": "R4 core only; signed I/Q clipping is RTL, radial clipping is external and separately counted",
+    "learning": "common hidden-state physical inverse within each experiment; train/validation/test split; no test gain fit",
+    "paper_selection": "original grouped same-index cross-mode selector; norm ratio>1e-7; train improvement>=0.01dB",
+    "phase_1_candidates": "FIR M=1,4,16,32,64; paper R=0,2,4,6; full CM/DM M4 degree3",
+    "fixed_selection": "validation fixed-to-PA NMSE among representable R4 models, reported separately from float selection"
+  },
+  "checks": [
+    {
+      "name": "CW 2026101313: exact integer output and coefficient match to legacy",
+      "passed": true
+    },
+    {
+      "name": "CW 2026101314: exact integer output and coefficient match to legacy",
+      "passed": true
+    },
+    {
+      "name": "CW 2026101315: exact integer output and coefficient match to legacy",
+      "passed": true
+    },
+    {
+      "name": "snapshot sources and inputs unchanged",
+      "passed": true
+    }
+  ],
+  "test_rows": [
+    {
+      "group": "cw",
+      "family": "q",
+      "precision": "full_integer_s18_f14",
+      "seed": 2026101313,
+      "coefficient_bits": 18,
+      "fractional_bits": 14,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 18,
+          "fractional_bits": 14,
+          "signed": true,
+          "minimum_value": -8,
+          "maximum_value": 7.99993896484375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 3.0342157574914097e-05
+        },
+        "coefficient_and_horner_gain_total_bits": 18,
+        "coefficient_and_horner_gain_fractional_bits": 14,
+        "coefficient_and_horner_gain_minimum_word": -131072,
+        "coefficient_and_horner_gain_maximum_word": 131071,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 65532,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                20472,
+                18922
+              ],
+              [
+                13188,
+                7718
+              ],
+              [
+                7791,
+                6165
+              ]
+            ],
+            [
+              [
+                11084,
+                14443
+              ],
+              [
+                13767,
+                4384
+              ],
+              [
+                17863,
+                4661
+              ]
+            ],
+            [
+              [
+                12383,
+                6940
+              ],
+              [
+                14747,
+                3374
+              ],
+              [
+                15540,
+                3992
+              ]
+            ],
+            [
+              [
+                17900,
+                1877
+              ],
+              [
+                17788,
+                3194
+              ],
+              [
+                19960,
+                2909
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                41477,
+                13605
+              ],
+              [
+                14554,
+                4622
+              ],
+              [
+                18012,
+                2501
+              ]
+            ],
+            [
+              [
+                22371,
+                8759
+              ],
+              [
+                9116,
+                4113
+              ],
+              [
+                7557,
+                4344
+              ]
+            ],
+            [
+              [
+                8174,
+                4582
+              ],
+              [
+                12304,
+                4273
+              ],
+              [
+                12236,
+                4164
+              ]
+            ],
+            [
+              [
+                14194,
+                11389
+              ],
+              [
+                7390,
+                7611
+              ],
+              [
+                7370,
+                7609
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 25255,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              4094,
+              8219
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              10524,
+              10605
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              19817,
+              21743
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              8260,
+              8451
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              15658,
+              15767
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              15658,
+              15767
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              4868,
+              4871
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5971,
+              5967
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6843,
+              6849
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6002,
+              6026
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              13218,
+              11589
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              14306,
+              20023
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -66.04089610546855,
+        "raw_drive_max_abs_error_from_frozen_float": 0.0005643291975514261,
+        "legacy_oracle_mismatched_components": 0,
+        "legacy_oracle_exact_match": true
+      },
+      "nmse_db": -22.888919142128316,
+      "acpr_db": {
+        "left": -29.603590755464705,
+        "right": -29.70908960576988
+      },
+      "target_acpr_db": {
+        "left": -325.7454629534162,
+        "right": -327.0407661013394
+      },
+      "mean_output_power_w": 1.9667863694860188,
+      "mean_target_power_w": 1.9943445152500316,
+      "mean_drive_squared_amplitude_sum": 0.4602882684348515,
+      "drive_papr_db": [
+        2.4890094579411186,
+        4.223596351083433
+      ],
+      "drive_amplitude_min": [
+        0.57231301137526,
+        0.17081306777567318
+      ],
+      "drive_amplitude_max": [
+        0.785527263232463,
+        0.5452443103797876
+      ],
+      "drive_amplitude_relative_span": [
+        0.3619092666741722,
+        1.1225678337089364
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.785527263232463,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.7570570853082343e-10,
+      "maximum_power_balance_error_w": 7.377479960268829e-09,
+      "branch_voltage_amplitude_min_v": [
+        12.350205513342198,
+        10.671301384518598
+      ],
+      "branch_voltage_amplitude_max_v": [
+        27.308510916662403,
+        28.560651410563874
+      ],
+      "branch_memory_source_gain_min": [
+        0.9360363733334708,
+        0.9048535936125282
+      ],
+      "branch_memory_source_gain_max": [
+        0.9999874951535426,
+        0.9999884260159602
+      ]
+    },
+    {
+      "group": "cw",
+      "family": "q",
+      "precision": "full_integer_s18_f14",
+      "seed": 2026101314,
+      "coefficient_bits": 18,
+      "fractional_bits": 14,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 18,
+          "fractional_bits": 14,
+          "signed": true,
+          "minimum_value": -8,
+          "maximum_value": 7.99993896484375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 3.0342157574914097e-05
+        },
+        "coefficient_and_horner_gain_total_bits": 18,
+        "coefficient_and_horner_gain_fractional_bits": 14,
+        "coefficient_and_horner_gain_minimum_word": -131072,
+        "coefficient_and_horner_gain_maximum_word": 131071,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 1,
+        "q_maximum_word": 65536,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                20473,
+                18926
+              ],
+              [
+                13187,
+                7721
+              ],
+              [
+                7791,
+                6169
+              ]
+            ],
+            [
+              [
+                11086,
+                14445
+              ],
+              [
+                13770,
+                4384
+              ],
+              [
+                17867,
+                4661
+              ]
+            ],
+            [
+              [
+                12384,
+                6940
+              ],
+              [
+                14749,
+                3374
+              ],
+              [
+                15543,
+                3992
+              ]
+            ],
+            [
+              [
+                17900,
+                1878
+              ],
+              [
+                17789,
+                3194
+              ],
+              [
+                19962,
+                2909
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                41483,
+                13606
+              ],
+              [
+                14556,
+                4624
+              ],
+              [
+                18014,
+                2501
+              ]
+            ],
+            [
+              [
+                22372,
+                8761
+              ],
+              [
+                9119,
+                4115
+              ],
+              [
+                7560,
+                4347
+              ]
+            ],
+            [
+              [
+                8174,
+                4583
+              ],
+              [
+                12304,
+                4275
+              ],
+              [
+                12236,
+                4167
+              ]
+            ],
+            [
+              [
+                14196,
+                11392
+              ],
+              [
+                7392,
+                7612
+              ],
+              [
+                7373,
+                7610
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 24612,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              4097,
+              7898
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12351,
+              10385
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              25153,
+              19596
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              8299,
+              8263
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              15697,
+              15752
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              15697,
+              15752
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              4868,
+              4871
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5961,
+              5982
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6814,
+              7054
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6026,
+              6136
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              14133,
+              12006
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16646,
+              20168
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -65.88746018232449,
+        "raw_drive_max_abs_error_from_frozen_float": 0.0006261685198269503,
+        "legacy_oracle_mismatched_components": 0,
+        "legacy_oracle_exact_match": true
+      },
+      "nmse_db": -22.032668161318476,
+      "acpr_db": {
+        "left": -28.034913479238945,
+        "right": -28.345608473544228
+      },
+      "target_acpr_db": {
+        "left": -326.1601488674604,
+        "right": -325.82703703522725
+      },
+      "mean_output_power_w": 2.150514332948429,
+      "mean_target_power_w": 2.202326791634303,
+      "mean_drive_squared_amplitude_sum": 0.4640430847712196,
+      "drive_papr_db": [
+        2.3688236923308224,
+        4.249605940068601
+      ],
+      "drive_amplitude_min": [
+        0.572740817265982,
+        0.17009293780832901
+      ],
+      "drive_amplitude_max": [
+        0.7807019367674694,
+        0.5429090743238165
+      ],
+      "drive_amplitude_relative_span": [
+        0.3504427470419256,
+        1.1279641235823525
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.7807019367674694,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.1671463056655754e-10,
+      "maximum_power_balance_error_w": 6.251667628021096e-09,
+      "branch_voltage_amplitude_min_v": [
+        12.410905458724232,
+        10.664632845292997
+      ],
+      "branch_voltage_amplitude_max_v": [
+        27.192518909005607,
+        28.414909260623908
+      ],
+      "branch_memory_source_gain_min": [
+        0.9241547778642064,
+        0.881576469656107
+      ],
+      "branch_memory_source_gain_max": [
+        0.999987202598286,
+        0.9999853586019725
+      ]
+    },
+    {
+      "group": "cw",
+      "family": "q",
+      "precision": "full_integer_s18_f14",
+      "seed": 2026101315,
+      "coefficient_bits": 18,
+      "fractional_bits": 14,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 18,
+          "fractional_bits": 14,
+          "signed": true,
+          "minimum_value": -8,
+          "maximum_value": 7.99993896484375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 3.0342157574914097e-05
+        },
+        "coefficient_and_horner_gain_total_bits": 18,
+        "coefficient_and_horner_gain_fractional_bits": 14,
+        "coefficient_and_horner_gain_minimum_word": -131072,
+        "coefficient_and_horner_gain_maximum_word": 131071,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 65536,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                20474,
+                18934
+              ],
+              [
+                13187,
+                7721
+              ],
+              [
+                7791,
+                6169
+              ]
+            ],
+            [
+              [
+                11086,
+                14448
+              ],
+              [
+                13770,
+                4383
+              ],
+              [
+                17867,
+                4662
+              ]
+            ],
+            [
+              [
+                12384,
+                6940
+              ],
+              [
+                14749,
+                3373
+              ],
+              [
+                15543,
+                3991
+              ]
+            ],
+            [
+              [
+                17900,
+                1878
+              ],
+              [
+                17789,
+                3194
+              ],
+              [
+                19962,
+                2909
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                41495,
+                13607
+              ],
+              [
+                14556,
+                4628
+              ],
+              [
+                18014,
+                2501
+              ]
+            ],
+            [
+              [
+                22373,
+                8764
+              ],
+              [
+                9125,
+                4115
+              ],
+              [
+                7560,
+                4347
+              ]
+            ],
+            [
+              [
+                8174,
+                4583
+              ],
+              [
+                12304,
+                4275
+              ],
+              [
+                12236,
+                4167
+              ]
+            ],
+            [
+              [
+                14200,
+                11396
+              ],
+              [
+                7392,
+                7612
+              ],
+              [
+                7373,
+                7610
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 25421,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              8050,
+              6872
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              10379,
+              10989
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              23826,
+              25398
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              8306,
+              8439
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              15801,
+              15750
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              15801,
+              15750
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              4872,
+              4868
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5957,
+              5949
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              7023,
+              6818
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6064,
+              5961
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12994,
+              13639
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              19317,
+              17665
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -66.25964503216355,
+        "raw_drive_max_abs_error_from_frozen_float": 0.0005263891602213798,
+        "legacy_oracle_mismatched_components": 0,
+        "legacy_oracle_exact_match": true
+      },
+      "nmse_db": -23.00063563305423,
+      "acpr_db": {
+        "left": -29.572297457074402,
+        "right": -30.36953223028319
+      },
+      "target_acpr_db": {
+        "left": -325.450058831133,
+        "right": -326.17351391314
+      },
+      "mean_output_power_w": 1.7362085527812527,
+      "mean_target_power_w": 1.7578312581136046,
+      "mean_drive_squared_amplitude_sum": 0.46370789045067795,
+      "drive_papr_db": [
+        2.4173020916451233,
+        4.239594797066063
+      ],
+      "drive_amplitude_min": [
+        0.5725956264766564,
+        0.1694426218095602
+      ],
+      "drive_amplitude_max": [
+        0.7785339361450009,
+        0.555637677442832
+      ],
+      "drive_amplitude_relative_span": [
+        0.3498627154976666,
+        1.1386686951867526
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.7785339361450009,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.713001950183915e-10,
+      "maximum_power_balance_error_w": 5.503189015598764e-09,
+      "branch_voltage_amplitude_min_v": [
+        12.403957457825395,
+        10.676513348725642
+      ],
+      "branch_voltage_amplitude_max_v": [
+        27.27865822167349,
+        28.576584316418018
+      ],
+      "branch_memory_source_gain_min": [
+        0.930471139232889,
+        0.8918125127264356
+      ],
+      "branch_memory_source_gain_max": [
+        0.9999889913419661,
+        0.9999845158715099
+      ]
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s18_f12",
+      "seed": 2026101313,
+      "coefficient_bits": 18,
+      "fractional_bits": 12,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 18,
+          "fractional_bits": 12,
+          "signed": true,
+          "minimum_value": -32,
+          "maximum_value": 31.999755859375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 0.00012153053828889426
+        },
+        "coefficient_and_horner_gain_total_bits": 18,
+        "coefficient_and_horner_gain_fractional_bits": 12,
+        "coefficient_and_horner_gain_minimum_word": -131072,
+        "coefficient_and_horner_gain_maximum_word": 131071,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 34096,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                45877,
+                5145
+              ],
+              [
+                23128,
+                28186
+              ],
+              [
+                12824,
+                10671
+              ]
+            ],
+            [
+              [
+                118084,
+                88478
+              ],
+              [
+                55978,
+                29544
+              ],
+              [
+                28075,
+                11701
+              ]
+            ],
+            [
+              [
+                115590,
+                39099
+              ],
+              [
+                93295,
+                64354
+              ],
+              [
+                49827,
+                29984
+              ]
+            ],
+            [
+              [
+                36747,
+                33561
+              ],
+              [
+                46255,
+                44839
+              ],
+              [
+                24893,
+                17137
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12607,
+                16326
+              ],
+              [
+                4875,
+                3831
+              ],
+              [
+                1711,
+                1505
+              ]
+            ],
+            [
+              [
+                5233,
+                11160
+              ],
+              [
+                1141,
+                5314
+              ],
+              [
+                322,
+                2733
+              ]
+            ],
+            [
+              [
+                11405,
+                26182
+              ],
+              [
+                7698,
+                15692
+              ],
+              [
+                4005,
+                8135
+              ]
+            ],
+            [
+              [
+                8004,
+                15255
+              ],
+              [
+                5960,
+                9329
+              ],
+              [
+                3099,
+                4839
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 22314,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              33756,
+              47630
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              83153,
+              126797
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              27723,
+              42190
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              33109,
+              50370
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              31037,
+              54205
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16101,
+              16106
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6268,
+              3830
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              11307,
+              5094
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12034,
+              18270
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6260,
+              3847
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12570,
+              15036
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              14379,
+              15711
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -55.90517895734756,
+        "raw_drive_max_abs_error_from_frozen_float": 0.002557397961298772
+      },
+      "nmse_db": -29.160854027589764,
+      "acpr_db": {
+        "left": -37.7337165514523,
+        "right": -36.253580736496815
+      },
+      "target_acpr_db": {
+        "left": -325.7454629534162,
+        "right": -327.0407661013394
+      },
+      "mean_output_power_w": 2.0179803837896975,
+      "mean_target_power_w": 1.9943445152500316,
+      "mean_drive_squared_amplitude_sum": 0.5288254304932707,
+      "drive_papr_db": [
+        0.255486295000602,
+        4.847929698051296
+      ],
+      "drive_amplitude_min": [
+        0.5458337245588198,
+        0.3720906632532365
+      ],
+      "drive_amplitude_max": [
+        0.6208820372050766,
+        0.7105663347227188
+      ],
+      "drive_amplitude_relative_span": [
+        0.12449541633292478,
+        0.8392730617546715
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.7105663347227188,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.8404101292678437e-10,
+      "maximum_power_balance_error_w": 4.037170153736724e-09,
+      "branch_voltage_amplitude_min_v": [
+        13.899284720728476,
+        14.073267331730078
+      ],
+      "branch_voltage_amplitude_max_v": [
+        24.362637954238508,
+        28.471046391700586
+      ],
+      "branch_memory_source_gain_min": [
+        0.9771973370710938,
+        0.8366404194532098
+      ],
+      "branch_memory_source_gain_max": [
+        0.9998975872506433,
+        0.9971784142446535
+      ]
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s18_f12",
+      "seed": 2026101314,
+      "coefficient_bits": 18,
+      "fractional_bits": 12,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 18,
+          "fractional_bits": 12,
+          "signed": true,
+          "minimum_value": -32,
+          "maximum_value": 31.999755859375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 0.00012153053828889426
+        },
+        "coefficient_and_horner_gain_total_bits": 18,
+        "coefficient_and_horner_gain_fractional_bits": 12,
+        "coefficient_and_horner_gain_minimum_word": -131072,
+        "coefficient_and_horner_gain_maximum_word": 131071,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 34097,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                45880,
+                5146
+              ],
+              [
+                23128,
+                28186
+              ],
+              [
+                12825,
+                10671
+              ]
+            ],
+            [
+              [
+                118086,
+                88478
+              ],
+              [
+                55981,
+                29550
+              ],
+              [
+                28077,
+                11702
+              ]
+            ],
+            [
+              [
+                115592,
+                39100
+              ],
+              [
+                93298,
+                64355
+              ],
+              [
+                49830,
+                29985
+              ]
+            ],
+            [
+              [
+                36748,
+                33565
+              ],
+              [
+                46256,
+                44842
+              ],
+              [
+                24895,
+                17138
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12607,
+                16329
+              ],
+              [
+                4876,
+                3831
+              ],
+              [
+                1711,
+                1505
+              ]
+            ],
+            [
+              [
+                5233,
+                11160
+              ],
+              [
+                1142,
+                5314
+              ],
+              [
+                322,
+                2733
+              ]
+            ],
+            [
+              [
+                11405,
+                26182
+              ],
+              [
+                7698,
+                15692
+              ],
+              [
+                4006,
+                8136
+              ]
+            ],
+            [
+              [
+                8004,
+                15255
+              ],
+              [
+                5960,
+                9329
+              ],
+              [
+                3099,
+                4839
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 23534,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              36004,
+              44183
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              85761,
+              110753
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              28315,
+              34937
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              33069,
+              44800
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              37411,
+              51002
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16103,
+              16106
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5794,
+              3832
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12379,
+              5797
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              13710,
+              17516
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5226,
+              5220
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              13254,
+              14756
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              13889,
+              14180
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -55.95785400804061,
+        "raw_drive_max_abs_error_from_frozen_float": 0.002837871062425965
+      },
+      "nmse_db": -28.558769453914394,
+      "acpr_db": {
+        "left": -36.44745618842507,
+        "right": -41.16398551600868
+      },
+      "target_acpr_db": {
+        "left": -326.1601488674604,
+        "right": -325.82703703522725
+      },
+      "mean_output_power_w": 2.205021380089507,
+      "mean_target_power_w": 2.202326791634303,
+      "mean_drive_squared_amplitude_sum": 0.535223967888669,
+      "drive_papr_db": [
+        0.21767980311817053,
+        4.748114862804913
+      ],
+      "drive_amplitude_min": [
+        0.5284482911983117,
+        0.3724166629763447
+      ],
+      "drive_amplitude_max": [
+        0.6172410882851225,
+        0.7182183353073239
+      ],
+      "drive_amplitude_relative_span": [
+        0.1475308301736171,
+        0.8412563981331864
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.7182183353073239,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.76367661042668e-10,
+      "maximum_power_balance_error_w": 3.755197042210057e-09,
+      "branch_voltage_amplitude_min_v": [
+        13.726631073418908,
+        13.838883157792221
+      ],
+      "branch_voltage_amplitude_max_v": [
+        24.22903971607482,
+        28.48652013264708
+      ],
+      "branch_memory_source_gain_min": [
+        0.9751596798180735,
+        0.8195906722073693
+      ],
+      "branch_memory_source_gain_max": [
+        0.9999127911708462,
+        0.9971719317672657
+      ]
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s18_f12",
+      "seed": 2026101315,
+      "coefficient_bits": 18,
+      "fractional_bits": 12,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 18,
+          "fractional_bits": 12,
+          "signed": true,
+          "minimum_value": -32,
+          "maximum_value": 31.999755859375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 0.00012153053828889426
+        },
+        "coefficient_and_horner_gain_total_bits": 18,
+        "coefficient_and_horner_gain_fractional_bits": 12,
+        "coefficient_and_horner_gain_minimum_word": -131072,
+        "coefficient_and_horner_gain_maximum_word": 131071,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 34100,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                45886,
+                5147
+              ],
+              [
+                23128,
+                28186
+              ],
+              [
+                12826,
+                10672
+              ]
+            ],
+            [
+              [
+                118090,
+                88479
+              ],
+              [
+                55989,
+                29561
+              ],
+              [
+                28084,
+                11705
+              ]
+            ],
+            [
+              [
+                115597,
+                39103
+              ],
+              [
+                93305,
+                64359
+              ],
+              [
+                49838,
+                29990
+              ]
+            ],
+            [
+              [
+                36750,
+                33571
+              ],
+              [
+                46258,
+                44846
+              ],
+              [
+                24898,
+                17140
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12608,
+                16333
+              ],
+              [
+                4877,
+                3832
+              ],
+              [
+                1712,
+                1505
+              ]
+            ],
+            [
+              [
+                5233,
+                11161
+              ],
+              [
+                1142,
+                5315
+              ],
+              [
+                322,
+                2734
+              ]
+            ],
+            [
+              [
+                11406,
+                26184
+              ],
+              [
+                7699,
+                15695
+              ],
+              [
+                4006,
+                8138
+              ]
+            ],
+            [
+              [
+                8005,
+                15256
+              ],
+              [
+                5961,
+                9331
+              ],
+              [
+                3100,
+                4841
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 21063,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              48084,
+              45650
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              133018,
+              128547
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              41131,
+              38824
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              52557,
+              50527
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              54360,
+              50408
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16093,
+              16086
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5678,
+              6297
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              8097,
+              10088
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              18117,
+              16455
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6425,
+              6636
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              14353,
+              13326
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16288,
+              16053
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -56.11715425181784,
+        "raw_drive_max_abs_error_from_frozen_float": 0.002017783160207286
+      },
+      "nmse_db": -27.553017252945047,
+      "acpr_db": {
+        "left": -36.63022137209442,
+        "right": -36.38534937262408
+      },
+      "target_acpr_db": {
+        "left": -325.450058831133,
+        "right": -326.17351391314
+      },
+      "mean_output_power_w": 1.777830080272607,
+      "mean_target_power_w": 1.7578312581136046,
+      "mean_drive_squared_amplitude_sum": 0.5272653120227915,
+      "drive_papr_db": [
+        0.230708510489264,
+        4.984629938399221
+      ],
+      "drive_amplitude_min": [
+        0.55558989722104,
+        0.3721047983683008
+      ],
+      "drive_amplitude_max": [
+        0.6198483139518667,
+        0.7165284583221483
+      ],
+      "drive_amplitude_relative_span": [
+        0.10646902022969558,
+        0.8616264371899439
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.7165284583221483,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.8427079112697e-10,
+      "maximum_power_balance_error_w": 5.81519898901206e-09,
+      "branch_voltage_amplitude_min_v": [
+        13.714436647400769,
+        13.672129550184394
+      ],
+      "branch_voltage_amplitude_max_v": [
+        24.403523779985385,
+        28.59582413186294
+      ],
+      "branch_memory_source_gain_min": [
+        0.9749086726974655,
+        0.8235531055954872
+      ],
+      "branch_memory_source_gain_max": [
+        0.9999156398341457,
+        0.99771051788279
+      ]
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s20_f14",
+      "seed": 2026101313,
+      "coefficient_bits": 20,
+      "fractional_bits": 14,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 20,
+          "fractional_bits": 14,
+          "signed": true,
+          "minimum_value": -32,
+          "maximum_value": 31.99993896484375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 3.038359916429645e-05
+        },
+        "coefficient_and_horner_gain_total_bits": 20,
+        "coefficient_and_horner_gain_fractional_bits": 14,
+        "coefficient_and_horner_gain_minimum_word": -524288,
+        "coefficient_and_horner_gain_maximum_word": 524287,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 34096,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                183508,
+                20578
+              ],
+              [
+                92509,
+                112746
+              ],
+              [
+                51293,
+                42687
+              ]
+            ],
+            [
+              [
+                472334,
+                353912
+              ],
+              [
+                223912,
+                118174
+              ],
+              [
+                112297,
+                46806
+              ]
+            ],
+            [
+              [
+                462363,
+                156393
+              ],
+              [
+                373182,
+                257415
+              ],
+              [
+                199314,
+                119933
+              ]
+            ],
+            [
+              [
+                146986,
+                134241
+              ],
+              [
+                185016,
+                179358
+              ],
+              [
+                99569,
+                68551
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                50427,
+                65304
+              ],
+              [
+                19500,
+                15325
+              ],
+              [
+                6843,
+                6019
+              ]
+            ],
+            [
+              [
+                20932,
+                44640
+              ],
+              [
+                4563,
+                21258
+              ],
+              [
+                1292,
+                10934
+              ]
+            ],
+            [
+              [
+                45619,
+                104725
+              ],
+              [
+                30791,
+                62767
+              ],
+              [
+                16018,
+                32540
+              ]
+            ],
+            [
+              [
+                32019,
+                61021
+              ],
+              [
+                23841,
+                37318
+              ],
+              [
+                12398,
+                19359
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 22305,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              33753,
+              47627
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              83149,
+              126793
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              27727,
+              42195
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              33100,
+              50366
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              31032,
+              54202
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16104,
+              16108
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6267,
+              3832
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              11305,
+              5096
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12029,
+              18263
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6260,
+              3851
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12560,
+              15027
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              14374,
+              15701
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -56.94536323844089,
+        "raw_drive_max_abs_error_from_frozen_float": 0.0024230391709462924
+      },
+      "nmse_db": -29.23001023170176,
+      "acpr_db": {
+        "left": -37.68220870109063,
+        "right": -36.20260477651343
+      },
+      "target_acpr_db": {
+        "left": -325.7454629534162,
+        "right": -327.0407661013394
+      },
+      "mean_output_power_w": 2.0134462019020387,
+      "mean_target_power_w": 1.9943445152500316,
+      "mean_drive_squared_amplitude_sum": 0.5289580024837051,
+      "drive_papr_db": [
+        0.25489776113009577,
+        4.848660034627573
+      ],
+      "drive_amplitude_min": [
+        0.5460546914787027,
+        0.371762712990866
+      ],
+      "drive_amplitude_max": [
+        0.6210433569143945,
+        0.710399105493782
+      ],
+      "drive_amplitude_relative_span": [
+        0.12435566604797012,
+        0.8399397013879311
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.710399105493782,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.8140557296927223e-10,
+      "maximum_power_balance_error_w": 4.109677931296574e-09,
+      "branch_voltage_amplitude_min_v": [
+        13.903466506337642,
+        14.092300999961488
+      ],
+      "branch_voltage_amplitude_max_v": [
+        24.35783559434075,
+        28.469251181332616
+      ],
+      "branch_memory_source_gain_min": [
+        0.977235580267936,
+        0.8367746871626127
+      ],
+      "branch_memory_source_gain_max": [
+        0.9998971802348234,
+        0.9971829984423832
+      ]
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s20_f14",
+      "seed": 2026101314,
+      "coefficient_bits": 20,
+      "fractional_bits": 14,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 20,
+          "fractional_bits": 14,
+          "signed": true,
+          "minimum_value": -32,
+          "maximum_value": 31.99993896484375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 3.038359916429645e-05
+        },
+        "coefficient_and_horner_gain_total_bits": 20,
+        "coefficient_and_horner_gain_fractional_bits": 14,
+        "coefficient_and_horner_gain_minimum_word": -524288,
+        "coefficient_and_horner_gain_maximum_word": 524287,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 34097,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                183520,
+                20582
+              ],
+              [
+                92509,
+                112745
+              ],
+              [
+                51294,
+                42689
+              ]
+            ],
+            [
+              [
+                472339,
+                353913
+              ],
+              [
+                223922,
+                118199
+              ],
+              [
+                112305,
+                46810
+              ]
+            ],
+            [
+              [
+                462370,
+                156397
+              ],
+              [
+                373193,
+                257420
+              ],
+              [
+                199325,
+                119940
+              ]
+            ],
+            [
+              [
+                146989,
+                134255
+              ],
+              [
+                185020,
+                179368
+              ],
+              [
+                99574,
+                68554
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                50427,
+                65314
+              ],
+              [
+                19501,
+                15326
+              ],
+              [
+                6843,
+                6019
+              ]
+            ],
+            [
+              [
+                20933,
+                44641
+              ],
+              [
+                4565,
+                21259
+              ],
+              [
+                1292,
+                10935
+              ]
+            ],
+            [
+              [
+                45620,
+                104727
+              ],
+              [
+                30793,
+                62770
+              ],
+              [
+                16019,
+                32542
+              ]
+            ],
+            [
+              [
+                32020,
+                61022
+              ],
+              [
+                23842,
+                37319
+              ],
+              [
+                12399,
+                19360
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 23529,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              36005,
+              44184
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              85754,
+              110754
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              28316,
+              34937
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              33068,
+              44799
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              37410,
+              51007
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16104,
+              16107
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5793,
+              3834
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              12378,
+              5797
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              13703,
+              17509
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5224,
+              5216
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              13246,
+              14746
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              13880,
+              14171
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -56.98368330573985,
+        "raw_drive_max_abs_error_from_frozen_float": 0.0027624492743646965
+      },
+      "nmse_db": -28.56591436590499,
+      "acpr_db": {
+        "left": -36.43073026049849,
+        "right": -41.020338545383446
+      },
+      "target_acpr_db": {
+        "left": -326.1601488674604,
+        "right": -325.82703703522725
+      },
+      "mean_output_power_w": 2.2003431550991306,
+      "mean_target_power_w": 2.202326791634303,
+      "mean_drive_squared_amplitude_sum": 0.5353532652707145,
+      "drive_papr_db": [
+        0.21612564016109082,
+        4.748903292586941
+      ],
+      "drive_amplitude_min": [
+        0.528582921927851,
+        0.372264202041148
+      ],
+      "drive_amplitude_max": [
+        0.6173310671188798,
+        0.7180630787191666
+      ],
+      "drive_amplitude_relative_span": [
+        0.14740864347697707,
+        0.8415076739123594
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.7180630787191666,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.8345162900682996e-10,
+      "maximum_power_balance_error_w": 3.839440321229404e-09,
+      "branch_voltage_amplitude_min_v": [
+        13.741298989975942,
+        13.856937363017737
+      ],
+      "branch_voltage_amplitude_max_v": [
+        24.22543929225841,
+        28.48674830513029
+      ],
+      "branch_memory_source_gain_min": [
+        0.9751965440919158,
+        0.8197171882939562
+      ],
+      "branch_memory_source_gain_max": [
+        0.999912475781848,
+        0.9971800769360735
+      ]
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s20_f14",
+      "seed": 2026101315,
+      "coefficient_bits": 20,
+      "fractional_bits": 14,
+      "diagnostics": {
+        "period_samples": 2048,
+        "warmup_samples": 2048,
+        "scored_period": 2,
+        "coefficient_format": {
+          "total_bits": 20,
+          "fractional_bits": 14,
+          "signed": true,
+          "minimum_value": -32,
+          "maximum_value": 31.99993896484375,
+          "rounding": "nearest ties to even",
+          "overflow_policy": "reject; no wrap or saturation",
+          "out_of_range_components": 0,
+          "fits": true,
+          "maximum_component_rounding_error": 3.038359916429645e-05
+        },
+        "coefficient_and_horner_gain_total_bits": 20,
+        "coefficient_and_horner_gain_fractional_bits": 14,
+        "coefficient_and_horner_gain_minimum_word": -524288,
+        "coefficient_and_horner_gain_maximum_word": 524287,
+        "input_saturated_components": 0,
+        "input_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "q_upper_clamp_samples": 0,
+        "q_maximum_word": 34100,
+        "horner_saturated_components": 0,
+        "horner_saturation_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "horner_unclipped_max_abs_word_by_mode_tap_stage_iq": [
+          [
+            [
+              [
+                183543,
+                20588
+              ],
+              [
+                92509,
+                112745
+              ],
+              [
+                51298,
+                42692
+              ]
+            ],
+            [
+              [
+                472356,
+                353916
+              ],
+              [
+                223952,
+                118243
+              ],
+              [
+                112331,
+                46822
+              ]
+            ],
+            [
+              [
+                462391,
+                156409
+              ],
+              [
+                373225,
+                257433
+              ],
+              [
+                199359,
+                119958
+              ]
+            ],
+            [
+              [
+                146998,
+                134281
+              ],
+              [
+                185031,
+                179386
+              ],
+              [
+                99588,
+                68563
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                50430,
+                65333
+              ],
+              [
+                19504,
+                15329
+              ],
+              [
+                6846,
+                6022
+              ]
+            ],
+            [
+              [
+                20935,
+                44645
+              ],
+              [
+                4568,
+                21263
+              ],
+              [
+                1293,
+                10938
+              ]
+            ],
+            [
+              [
+                45622,
+                104733
+              ],
+              [
+                30796,
+                62778
+              ],
+              [
+                16022,
+                32549
+              ]
+            ],
+            [
+              [
+                32023,
+                61025
+              ],
+              [
+                23845,
+                37323
+              ],
+              [
+                12402,
+                19364
+              ]
+            ]
+          ]
+        ],
+        "horner_stage_order": [
+          "a2+q*a3",
+          "a1+q*h2",
+          "a0+q*h1"
+        ],
+        "residual_feature_saturation_by_mode_slot_iq": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "residual_feature_saturated_components": 0,
+        "output_saturated_components": 0,
+        "output_saturation_by_branch_iq": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "output_saturated_sample_fraction": 0.0,
+        "output_component_clipping_max_abs_error": 0.0,
+        "output_pre_saturation_max_abs_word": 21054,
+        "mode_accumulator_32bit_overflow_components": 0,
+        "mode_accumulator_stages": [
+          {
+            "mode": 0,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              48083,
+              45648
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              133015,
+              128545
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              41133,
+              38829
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              52554,
+              50523
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              54358,
+              50405
+            ]
+          },
+          {
+            "mode": 0,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16094,
+              16088
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              5676,
+              6296
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              8094,
+              10085
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_2",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              18113,
+              16447
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "main_tap_3",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              6420,
+              6628
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_0",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              14345,
+              13316
+            ]
+          },
+          {
+            "mode": 1,
+            "stage": "residual_slot_1",
+            "overflow_iq": [
+              0,
+              0
+            ],
+            "maximum_abs_word_iq": [
+              16278,
+              16052
+            ]
+          }
+        ],
+        "physical_branch_32bit_overflow_components": 0,
+        "raw_drive_nmse_from_frozen_float_db": -57.19757110312134,
+        "raw_drive_max_abs_error_from_frozen_float": 0.001687972880936547
+      },
+      "nmse_db": -27.6354577549575,
+      "acpr_db": {
+        "left": -36.603340820684686,
+        "right": -36.29171927053017
+      },
+      "target_acpr_db": {
+        "left": -325.450058831133,
+        "right": -326.17351391314
+      },
+      "mean_output_power_w": 1.7735831509778743,
+      "mean_target_power_w": 1.7578312581136046,
+      "mean_drive_squared_amplitude_sum": 0.5273943780257468,
+      "drive_papr_db": [
+        0.2311617413252104,
+        4.98330159787493
+      ],
+      "drive_amplitude_min": [
+        0.5559230160823311,
+        0.3718032040831831
+      ],
+      "drive_amplitude_max": [
+        0.6200766940675315,
+        0.7161958998460836
+      ],
+      "drive_amplitude_relative_span": [
+        0.10626181050122104,
+        0.8618170287534715
+      ],
+      "clipped_entry_fraction": 0.0,
+      "clipped_sample_fraction": 0.0,
+      "raw_near_zero_entries": 0,
+      "raw_peak_amplitude": 0.7161958998460836,
+      "warmup_samples": 1549,
+      "maximum_kcl_residual_a": 3.842631384831428e-10,
+      "maximum_power_balance_error_w": 5.292427829317603e-09,
+      "branch_voltage_amplitude_min_v": [
+        13.719759321306691,
+        13.685512471245604
+      ],
+      "branch_voltage_amplitude_max_v": [
+        24.401264591566466,
+        28.59395746420931
+      ],
+      "branch_memory_source_gain_min": [
+        0.9749456190228918,
+        0.8236757912861676
+      ],
+      "branch_memory_source_gain_max": [
+        0.9999154399158673,
+        0.9977166048004625
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "group": "cw",
+      "family": "q",
+      "precision": "full_integer_s18_f14",
+      "coefficient_bits": 18,
+      "fractional_bits": 14,
+      "nmse_median_db": -22.888919142128316,
+      "nmse_min_db": -23.00063563305423,
+      "nmse_max_db": -22.032668161318476,
+      "acpr_worst_median_dbc": -29.572297457074402,
+      "max_external_radial_clipped_sample_fraction": 0.0,
+      "total_input_saturated_components": 0,
+      "total_q_upper_clamp_samples": 1,
+      "total_horner_saturated_components": 0,
+      "total_residual_feature_saturated_components": 0,
+      "total_output_saturated_components": 0,
+      "total_mode_accumulator_32bit_overflow_components": 0,
+      "max_output_saturated_sample_fraction": 0.0
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s18_f12",
+      "coefficient_bits": 18,
+      "fractional_bits": 12,
+      "nmse_median_db": -28.558769453914394,
+      "nmse_min_db": -29.160854027589764,
+      "nmse_max_db": -27.553017252945047,
+      "acpr_worst_median_dbc": -36.38534937262408,
+      "max_external_radial_clipped_sample_fraction": 0.0,
+      "total_input_saturated_components": 0,
+      "total_q_upper_clamp_samples": 0,
+      "total_horner_saturated_components": 0,
+      "total_residual_feature_saturated_components": 0,
+      "total_output_saturated_components": 0,
+      "total_mode_accumulator_32bit_overflow_components": 0,
+      "max_output_saturated_sample_fraction": 0.0
+    },
+    {
+      "group": "public_scs",
+      "family": "q",
+      "precision": "full_integer_s20_f14",
+      "coefficient_bits": 20,
+      "fractional_bits": 14,
+      "nmse_median_db": -28.56591436590499,
+      "nmse_min_db": -29.23001023170176,
+      "nmse_max_db": -27.6354577549575,
+      "acpr_worst_median_dbc": -36.29171927053017,
+      "max_external_radial_clipped_sample_fraction": 0.0,
+      "total_input_saturated_components": 0,
+      "total_q_upper_clamp_samples": 0,
+      "total_horner_saturated_components": 0,
+      "total_residual_feature_saturated_components": 0,
+      "total_output_saturated_components": 0,
+      "total_mode_accumulator_32bit_overflow_components": 0,
+      "max_output_saturated_sample_fraction": 0.0
+    }
+  ],
+  "integer_contract": {
+    "input_output": "signed16 fractional15; nearest-even input conversion then component saturation",
+    "cm_dm": "signed16 fractional15, (b0 +/- b1) arithmetic-right-shift 1",
+    "q": "signed18 fractional16; (c_I^2+c_Q^2)>>12, upper clamp to 65536",
+    "q_powers": "q2=(q*q)>>16; q3=(q2*q)>>16",
+    "coefficients": "nearest-even conversion, reject values outside specified signed range",
+    "horner": "(gain*q)>>16 + coefficient; saturate each stage to specified coefficient/gain width",
+    "complex_multiply": "full products and complex sum/difference; arithmetic-right-shift by coefficient fractional bits",
+    "residual": "opposite mode times q^p >>16 then signed16 saturation before delay and coefficient multiplication",
+    "accumulator": "int64 host arithmetic; verify signed32 range after every mode addition; reject on overflow",
+    "output": "CM +/- DM followed by signed16 component saturation; divide by 32768",
+    "pa_drive": "external shared radial cap 0.8, counted separately; variable envelope",
+    "history": "repeat each record twice, score and count only the last 2048 samples"
+  },
+  "public_s18_f14_rejected_coefficient_audit": {
+    "total_bits": 18,
+    "fractional_bits": 14,
+    "signed": true,
+    "minimum_value": -8,
+    "maximum_value": 7.99993896484375,
+    "rounding": "nearest ties to even",
+    "overflow_policy": "reject; no wrap or saturation",
+    "out_of_range_components": 18,
+    "fits": false
+  },
+  "all_checks_passed": true,
+  "provenance": {
+    "snapshot_sha256": {
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\source_snapshot\\compare_opa_dpd.py": "118789bd362e8d116a572f0a9ca4dd744a398463d592661859230ec3cef67fc0",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\source_snapshot\\experiment_common.py": "a5dee8acec1019da8367da6f1df86db338330aaf81dae2d2c23def3b26c9ddc8",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\source_snapshot\\load_modulated_opa.py": "69c3359bd8e3e32305c1b81db2cf104457e0b73dc6da298d7e75aea94e444ed6",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\source_snapshot\\opa_inverse_reference.py": "798b2a8b7d01163117d8a9ac42326aa87962b6081dc9de5bf10e940daeb76c20",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\source_snapshot\\paper_model.py": "64c80fd590837c8dc4153b02d483c17f574046a53284841e6c7a748657cc02a6",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\source_snapshot\\shared_state_dpd.py": "ed76bab100add741e66f8e9f31d32bd6cbb0423529a94f50d61ed538fd663ec3",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\source_snapshot\\stage_a_opa.py": "3f6418f4728f9637fdafd49902feb91e0ea25c9ceb52b2a2e40b54fb052a49ee",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment1\\comparison.json": "94c30349513d795678f66747bd261630d7ccc07fa991ef7e100b963d60c15c70",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment1\\r4_deploy_model.json": "84a746e768b7aef7f6940b822cf4ab11b4d3a81bb6e361529b92a70aadbf34bb",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment1\\teacher.npz": "6bd108c91a125930b02871be3c65e188782ce7b7f18c587f8cdcf419caa470db",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment1\\test_traces.npz": "182163a4cc740d6e1220b89121febf87684f8074a071341cddc1e0fc4ae1622d",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment2\\comparison.json": "a05c1b2c21b4f7d3c75bb283463fa3e08e14de9e48d2833dfcb99af96c542ad1",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment2\\selected_models.json": "1111744642f4eab0bf5effadc2d589d0509dd41ed54443e65c67f42a7f010d88",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment2\\teacher.npz": "80385dd7861c1e5d13a860eb76dd50a04fea065e1bb5ac75f090674ab71adceb",
+      "E:\\Vivado_prj\\Work3_DPD\\1015\\conditioning\\input_snapshot\\experiment2\\test_traces.npz": "6b9b9ea60cbf3ad13bec67e3160bf3f260aed799ea6f5e3bcfaeb7e7c4c2b996"
+    },
+    "script_sha256": "a4c918f18db6ebf16eebdc39421f6f548de7d95fc9cd7f964591ec1da613b10c",
+    "numpy_version": "2.3.5",
+    "blas_threads": 1
+  },
+  "elapsed_seconds": 10.526962099946104
+}

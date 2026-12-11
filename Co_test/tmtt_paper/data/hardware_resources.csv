@@ -1,0 +1,5 @@
+architecture,base,shared_state,folded,mode_engines,dsp,lut,ff,state_dsp,mode_dsp,clock_mhz,ii_cycles,wns_ns,sample_rate_hz,vectorless_dynamic_w,raw_report_dir
+A,M4K3S2_q18,False,False,8,448,13769,11086,32,416,184.32,1,0.733,737280000.0,1.137,Work3_DPD/1015/hardware/reports/experiment3/A
+B,M4K3S2_q18,True,False,8,436,13654,10890,20,416,184.32,1,0.578,737280000.0,1.108,Work3_DPD/1015/hardware/reports/experiment3/B
+C,M4K3S2_q18,True,True,4,228,8703,9872,20,208,368.64,2,0.151,737280000.0,1.635,Work3_DPD/1015/hardware/reports/experiment3/C
+D,M4K3S2_q18,False,True,4,240,8853,10496,32,208,368.64,2,0.088,737280000.0,1.701,Work3_DPD/1015/hardware/reports/experiment3/D

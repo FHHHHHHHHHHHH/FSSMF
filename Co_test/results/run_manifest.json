@@ -1,0 +1,95 @@
+{
+  "peak_target_w": 20.0,
+  "driver_eta": 0.4,
+  "path_loss_db": 40.0,
+  "common_w": 0.0,
+  "symbols": 4,
+  "phase_grid": 128,
+  "sample_rate_hz": 737280000.0,
+  "fft": 1024,
+  "active_tones": 28,
+  "calibration_seed": 7301,
+  "validation_seed": 7302,
+  "train_seed": 7303,
+  "test_seeds": [
+    8101,
+    8102,
+    8103
+  ],
+  "searched_laws": 360,
+  "feasible_laws": 74,
+  "selected_laws": {
+    "balanced": {
+      "main_full": 1.0,
+      "aux_full": 1.0,
+      "aux_exponent": 1.0,
+      "angle_low_deg": 40.0,
+      "angle_high_deg": 40.0
+    },
+    "min_pa": {
+      "main_full": 0.85,
+      "aux_full": 1.0,
+      "aux_exponent": 1.6,
+      "angle_low_deg": 130.0,
+      "angle_high_deg": 60.0
+    },
+    "min_supply": {
+      "main_full": 0.85,
+      "aux_full": 1.0,
+      "aux_exponent": 1.6,
+      "angle_low_deg": 130.0,
+      "angle_high_deg": 60.0
+    }
+  },
+  "models": {
+    "R4": {
+      "coefficient_count": 36,
+      "ridge": 1e-05
+    },
+    "balanced_R4": {
+      "coefficient_count": 36,
+      "ridge": 1e-05
+    },
+    "FIR": {
+      "coefficient_count": 4,
+      "ridge": 0.01
+    },
+    "M1": {
+      "coefficient_count": 12,
+      "ridge": 1e-05
+    },
+    "R0": {
+      "coefficient_count": 32,
+      "ridge": 0.001
+    },
+    "R2": {
+      "coefficient_count": 34,
+      "ridge": 0.01
+    },
+    "FULL": {
+      "coefficient_count": 64,
+      "ridge": 1e-08
+    }
+  },
+  "rows": 54,
+  "numpy": "2.4.2",
+  "scipy": "1.17.1",
+  "source_sha256": {
+    "audit_model.py": "9b8f4a4800af6b393083f7f471dc5640085b3c3fd38e12b36ffad5d5dedfc668",
+    "energy_budget.py": "2a83b55b8af48fecfb62cb2429b58d3bc286c813a60ea1789e12434aadd83ce0",
+    "experiment.py": "0202f2b8ef63fb4509a9809d2377bab70c7c7a1a372979ba1928cb475c75b489",
+    "hardware_evidence.py": "377351c89bb91e178b9cc0b2213a416a3c88ac3bf43ccb8196d6ad3d77e80238",
+    "pointwise_reference.py": "ddf1699f1e317936bd1eea3750167a296a38cc63ad60a66eed9054bad7befb43",
+    "report.py": "3cd7822d64a6d226733c07f99d289a0ae97c806386bdc5b095a60aa1d65d3631",
+    "rf_model.py": "553d10f3a9190e74a177fbb2cdb143b333a08a031d0679ec3217126142eae1aa",
+    "run_joint.py": "a5429ff4362ee6e136d2113d0545dc816c9c5cfb6ef3bd3bd08a3d3b04e11bae",
+    "run_rtl.py": "59b7c6f36551fac85e8a54b2ad6bdfb664c38c4d11fba4ddeee3ed051ce2fd5e",
+    "ssmf_operator.py": "29e50594ecac36dbfd392760dc00bb9b6bf3ce80724f41d7153b9327f0817578",
+    "trajectory.py": "615732c3f29fb5467ec6bf7563ceccb3f0da5aeec871d9a32934f96d278c0471",
+    "verify_operator.py": "9da23881ed81e38a4d10afcb914bd74446bf51a7c901738da156da5be3cd3456",
+    "verify_results.py": "42a1b251b110ef276620d7c9bf972d42d6ba58d23a92bf6f357f2e3c29069af5",
+    "sources/opa_model.py": "2946d47cc471251f0c80aaf7f6d5ad5d2248442438e19c7a16cb06b5435a12bc",
+    "sources/rectifier_model.py": "946b6ac7a81720464184101bf2cefbeb237a966e04be59effd9e536aa8b58a04",
+    "sources/ssmf_core.py": "76663450f3d953657700da786b9af4f774de1cbc7dfc3ac20d4d8f8961e87950"
+  }
+}

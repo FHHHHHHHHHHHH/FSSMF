@@ -1,0 +1,84 @@
+{
+  "reference_doi": "10.1109/TGCN.2024.3405627",
+  "seeds": [
+    8101,
+    8102,
+    8103
+  ],
+  "target_launch_w": [
+    0.4,
+    0.8,
+    1.2,
+    1.6,
+    2.0,
+    2.4
+  ],
+  "p_sat_w": 20.0,
+  "p_rapp": 1.2,
+  "mu": 1.25,
+  "loss_db": 30.0,
+  "power_splits": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "rho_for_table": 0.5,
+  "reference_launch_for_noise_w": 2.0,
+  "reference_unsplit_snr_db": 24.0,
+  "noise_realizations_per_seed": 64,
+  "max_launch_error_w": 2.7325333507022265e-07,
+  "dpd_weight": "cascade",
+  "dpd_model": {
+    "forward_order": 4,
+    "inverse_order": 7,
+    "samples_per_fit": 4097,
+    "zero_intercept": true,
+    "inverse_ls_weight": "cascade",
+    "normalized_target_amplitude_max": 0.985,
+    "forward_fit_drive_max": 3.952602036557352,
+    "forward_fit_coefficients_ascending": [
+      0.0,
+      4.73500491696444,
+      -8.931183474532943,
+      7.596116806020306,
+      -2.4139269091645756
+    ],
+    "inverse_fit_coefficients_ascending": [
+      0.0,
+      1.1090336484918202,
+      -2.943803915289437,
+      24.12346990129046,
+      -90.55694255589023,
+      175.20521821445766,
+      -166.6039353670648,
+      62.50786262709347
+    ],
+    "forward_fit_rms_amplitude_error": 0.006544299896243176,
+    "cascade_rms_amplitude_error": 0.0023313312696033577,
+    "cascade_max_abs_amplitude_error": 0.017156604934444597,
+    "minimum_inverse_slope": 0.9610927208459809
+  },
+  "waveform_mask": {
+    "worst_seed_evm_pct_max": 8.0,
+    "worst_seed_acpr_dbc_max": -18.0
+  },
+  "sha256": {
+    "results/waveforms_8101.npz": "190bc7d43ee309fe40531847673b5a571359f257984cd7cdb8aefd21cebe4ace",
+    "results/waveforms_8102.npz": "e1df4419d4603d98d990062d2af47da74b459e18f03853badfa81ff8c987e071",
+    "results/waveforms_8103.npz": "fb980a4b2400d02bf22ed2b30e90c1b608f63c933381aad35a642f92273699ba",
+    "results/R4.npz": "2284a3eae562d903df003fd0f3a1a81f56e3c6f8a76105bcbc0854d657171792",
+    "results/balanced_R4.npz": "487a2fdc123059805e444e07b10d6680fa2f2d6f3a8f717993fdce699c7375a6",
+    "tmtt_paper/scripts/system_fernandez_sweep.py": "a239cb2a3fa1ec31527e7046b4fda770e9fa78b2d2c6a8f8d4bb960f21fa47bb",
+    "tmtt_paper/scripts/fernandez_pa.py": "f21647baddd4032a88889b7787c0d1d277a2ef52c7d84ac800da9b2ddcda54b8",
+    "tmtt_paper/scripts/opa_matched_power.py": "703d1c475bf0337109e56203a6ac0b9a26f00b663621067c886ecd95f442a2a0"
+  }
+}

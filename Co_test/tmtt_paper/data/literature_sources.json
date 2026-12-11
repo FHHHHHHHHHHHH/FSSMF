@@ -1,0 +1,84 @@
+{
+  "verified_on": "2026-12-09",
+  "citation_key_definition": "Keys identify works for manuscript renumbering",
+  "records": [
+    {
+      "key": "Zeng2025",
+      "doi": "10.1109/TCSI.2024.3483933",
+      "evidence_level": "published PDF",
+      "locator": "pp. 147–151, Table III, Figs. 19–20",
+      "scope": "Measured 2.58 GHz OPA, 20 MHz 5G NR with 8 dB PAPR, 37.8 dBm mean RF, DE 58.3%, DPD ACPR −45.1 dBc",
+      "primary_url": "https://doi.org/10.1109/TCSI.2024.3483933"
+    },
+    {
+      "key": "Fernandez2024",
+      "doi": "10.1109/TGCN.2024.3405627",
+      "evidence_level": "published PDF, visually verified",
+      "locator": "Table I, p. 1689, PDF p. 14; Eqs. (3)–(5) for efficiency and PA model definitions",
+      "scope": "AWGN SWIPT, receiver EH at 0 dBm and product at 30 dBm TX, product values 8.6/11.4/10.7/14.5 percent",
+      "primary_url": "https://doi.org/10.1109/TGCN.2024.3405627"
+    },
+    {
+      "key": "Li2023",
+      "doi": "10.1109/TMTT.2022.3217842",
+      "evidence_level": "DOI and published abstract",
+      "locator": "Abstract",
+      "scope": "ET PA linearization chain on RFSoC, 614.4 MS/s baseband, up to 200 MHz signal bandwidth",
+      "primary_url": "https://doi.org/10.1109/TMTT.2022.3217842"
+    },
+    {
+      "key": "Li2024",
+      "doi": "10.1109/TMTT.2023.3324445",
+      "evidence_level": "author full text",
+      "locator": "Table I (PDF p. 4) and Sec. IV-A (PDF p. 10)",
+      "scope": "18-bit base function MCU on XCZU28DR, 5 DSPs per MCU, 614.4 MS/s in independent PA testbed",
+      "primary_url": "https://doi.org/10.1109/TMTT.2023.3324445"
+    },
+    {
+      "key": "Versluis2025",
+      "doi": "10.1109/FPL68686.2025.00031",
+      "evidence_level": "open manuscript and Crossref page range 154–158",
+      "primary_url": "https://arxiv.org/html/2506.16591v1",
+      "locator": "Sec. IV-A to IV-C and Tables II/III",
+      "scope": "Zynq-7Z010, 170 MHz and one sample per cycle, 66 DSP, post-implementation activity-annotated 0.241 W dynamic and 0.164 W static"
+    },
+    {
+      "key": "Wu2024",
+      "doi": "10.1109/LMWT.2024.3386330",
+      "evidence_level": "open manuscript and Crossref",
+      "primary_url": "https://arxiv.org/html/2404.15364v1",
+      "locator": "Sec. II power methodology, Sec. III-B and Table I",
+      "scope": "640 MS/s baseband, 160 MHz 1024-QAM OFDM, about 2.8x inference-power reduction in operation/memory energy estimate"
+    },
+    {
+      "key": "Dusari2026",
+      "doi": "10.1109/TCSI.2026.3739404",
+      "evidence_level": "Crossref metadata with formal December 2026 volume, issue and pagination",
+      "primary_url": "https://api.crossref.org/works/10.1109%2FTCSI.2026.3739404",
+      "scope": "Verified two-stage GMP design and RFSoC from title; no numerical performance imported"
+    },
+    {
+      "key": "ThisWork",
+      "evidence_level": "frozen Co_test output and SAIF capture metadata",
+      "local_path_from_this_file": "../../results/energy_current.csv",
+      "locator": "seed 8101, first_sample=128, samples=2048",
+      "scope": "DE 54.5352491572%; EH 37.2076228961%; model product 20.2912698518%; absolute link gain 1e-4"
+    }
+  ],
+  "unresolved_outline_reference": {
+    "label": "Rehman, SCALE-X, 2026",
+    "crossref_query_results": {
+      "SCALE-X Rehman FPGA digital predistortion accelerator": [
+        "Jiang, FPGA-based accelerator of neural networks for digital predistortion 10.17760/d20741513",
+        "Versluis et al., SparseDPD 10.1109/FPL68686.2025.00031"
+      ],
+      "SCALE-X Rehman RFSoC predistortion": [
+        "Platform for Digital Predistortion Based on RFSoC 10.13164/eeict.2024.89",
+        "Dusari et al., Hardware-Efficient Digital Predistortion Implementation Using a Reduced-Complexity Two-Stage GMP Architecture on RFSoC 10.1109/TCSI.2026.3739404"
+      ]
+    },
+    "openalex_query": "SCALE-X Rehman",
+    "openalex_count": 0,
+    "status": "unresolved; omitted from numeric cross-work comparison"
+  }
+}

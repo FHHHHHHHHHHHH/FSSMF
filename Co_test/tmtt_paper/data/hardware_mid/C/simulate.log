@@ -1,0 +1,27 @@
+#-----------------------------------------------------------
+# xsim v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Wed Dec  9 18:41:09 2026
+# Process ID: 92516
+# Current directory: E:/Vivado_prj/Work3_DPD/Co_test/tmtt_paper/data/hardware_mid/C/replay_u5b9udaq
+# Command line: xsim.exe -log simulate.log -mode tcl -source {xsim.dir/replay/xsim_script.tcl}
+# Log file: E:/Vivado_prj/Work3_DPD/Co_test/tmtt_paper/data/hardware_mid/C/replay_u5b9udaq/simulate.log
+# Journal file: E:/Vivado_prj/Work3_DPD/Co_test/tmtt_paper/data/hardware_mid/C/replay_u5b9udaq\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/replay/xsim_script.tcl
+# xsim {replay} -autoloadwcfg -tclbatch {activity.tcl}
+Vivado Simulator 2020.2
+Time resolution is 1 fs
+source activity.tcl
+## run 572.375214000 ns
+## if {[get_value /tb_tradeoff/power_window] != 1} {error {SAIF outside data window}}
+## open_saif activity.saif
+## log_saif [get_objects -r /tb_tradeoff/dut/*]
+## run 5555.556352000 ns
+## close_saif
+## run all
+TRADEOFF RTL PASS: folded=1 taps=4 degree=3 slots=2 bits=18 beats=544 gap=4
+$finish called at time : 6271702288 fs : File "E:/Vivado_prj/Work3_DPD/Co_test/tmtt_paper/data/hardware_mid/C/replay_u5b9udaq/tb.sv" Line 89
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  9 18:41:17 2026...

@@ -1,0 +1,10 @@
+# Stored experiment manifests hash raw bytes, including text line endings.
+* -text
+
+*.dcp binary
+*.ds binary
+*.gz binary
+*.npz binary
+*.pdf binary
+*.png binary
+*.zip binary
